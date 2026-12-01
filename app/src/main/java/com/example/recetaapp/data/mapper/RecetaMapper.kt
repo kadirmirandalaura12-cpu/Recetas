@@ -1,5 +1,6 @@
 package com.example.recetaapp.data.mapper
 
+import com.example.recetaapp.data.local.FavoritoEntity
 import com.example.recetaapp.data.model.Receta
 import com.example.recetaapp.data.remote.dto.DrinkDto
 import com.example.recetaapp.data.remote.dto.MealDto
@@ -23,5 +24,27 @@ fun DrinkDto.toReceta(): Receta {
         imagen = strDrinkThumb,
         categoria = strCategory ?: "Sin categoría",
         tipo = "Bebida"
+    )
+}
+
+// Convierte un favorito de Room en una Receta
+fun FavoritoEntity.toReceta(): Receta {
+    return Receta(
+        id = id,
+        nombre = nombre,
+        imagen = imagen,
+        categoria = categoria,
+        tipo = tipo
+    )
+}
+
+// Convierte una Receta en un favorito para guardarlo en Room
+fun Receta.toFavoritoEntity(): FavoritoEntity {
+    return FavoritoEntity(
+        id = id,
+        nombre = nombre,
+        imagen = imagen,
+        categoria = categoria,
+        tipo = tipo
     )
 }
