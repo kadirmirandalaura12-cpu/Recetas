@@ -31,16 +31,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.example.recetaapp.data.model.Receta
 
 @Composable
-fun RecetasScreen(viewModel: RecetaViewModel = viewModel()) {
+fun RecetasScreen(
+    onVerFavoritos: () -> Unit,
+    viewModel: RecetaViewModel = viewModel()
+) {
     val uiState by viewModel.uiState.collectAsState()
     var texto by remember { mutableStateOf("") }
 
     Column(modifier = Modifier.padding(16.dp)) {
+
+        // Título con el botón para ir a Favoritos
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "Recetas",
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                modifier = Modifier.weight(1f)
+            )
+            IconButton(onClick = onVerFavoritos) {
+                Icon(Icons.Default.Favorite, contentDescription = "Ver favoritos")
+            }
+        }
 
         // Buscador
         Row(verticalAlignment = Alignment.CenterVertically) {
