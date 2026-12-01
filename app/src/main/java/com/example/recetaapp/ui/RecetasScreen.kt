@@ -75,20 +75,21 @@ fun RecetasScreen(
 
         Spacer(modifier = Modifier.padding(8.dp))
 
-        // Contenido según el estado
+        // Contenido según el estado.
+        // Si hay error (por ejemplo sin internet) la lista guardada en Room sigue visible
         if (uiState.cargando) {
             CircularProgressIndicator()
-        } else if (uiState.error != null) {
+        }
+        if (uiState.error != null) {
             Text(text = uiState.error ?: "")
-        } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(uiState.recetas) { receta ->
-                    FilaReceta(
-                        receta = receta,
-                        esFavorito = receta.id in uiState.favoritosIds,
-                        onFavoritoClick = { viewModel.alternarFavorito(receta) }
-                    )
-                }
+        }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(uiState.recetas) { receta ->
+                FilaReceta(
+                    receta = receta,
+                    esFavorito = receta.id in uiState.favoritosIds,
+                    onFavoritoClick = { viewModel.alternarFavorito(receta) }
+                )
             }
         }
     }
